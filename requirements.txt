@@ -1,0 +1,2 @@
+aiohttp==3.13.5
+paramiko==5.1.0

@@ -1,0 +1,9 @@
+.env
+proxy.env
+.venv/
+__pycache__/
+queue/
+state/
+inbox/
+*.service
+*.log

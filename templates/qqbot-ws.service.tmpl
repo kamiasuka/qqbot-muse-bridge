@@ -1,0 +1,25 @@
+[Unit]
+Description=QQ official bot C2C bridge (private chat only)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+WorkingDirectory={BASE_DIR}
+ExecStart={PYTHON} {BASE_DIR}/bot.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=control-group
+# Proxy variables are loaded by bot.py from proxy.env (0600) itself;
+# systemd EnvironmentFile mangles credential-bearing proxy URLs (407).
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths={BASE_DIR}
+
+[Install]
+WantedBy=default.target
